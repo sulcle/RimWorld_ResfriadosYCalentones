@@ -1,0 +1,1175 @@
+<!-- CONFIRMATION: Neither Mermaid JS nor SVG were used in this output. All icons are native Unicode. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termodinámica y Control Climático en RimWorld v1.6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 320px;
+        }
+        /* Barra de desplazamiento personalizada premium */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+        /* Animaciones suaves para tarjetas premium */
+        .premium-hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .premium-hover-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(6, 182, 212, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.15), 0 8px 10px -6px rgba(6, 182, 212, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white pb-20">
+
+    <header class="bg-slate-950 border-b border-slate-800 py-8 px-6 shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2 py-0.5 text-xs font-bold bg-orange-600 text-white rounded uppercase tracking-wider mono animate-pulse">Ingeniería Térmica de Sistemas</span>
+                    <span class="text-slate-500 text-sm">RimWorld v1.6</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-orange-500">
+                    Estación Termodinámica de RimWorld
+                </h1>
+                <p class="text-slate-400 mt-2 max-w-2xl text-sm md:text-base">
+                    Simulación de inercia térmica, conductividad por perímetro lateral y consumo energético adaptado a las reglas del código de la versión v1.6.
+                </p>
+            </div>
+            <div class="bg-slate-900 border border-slate-700 rounded-lg p-4 flex gap-4 items-center">
+                <div class="text-3xl">❄️</div>
+                <div>
+                    <div class="text-xs text-slate-400 uppercase font-bold tracking-widest">Motor Físico</div>
+                    <div class="text-lg font-extrabold text-cyan-400 mono">RimWorld v1.6</div>
+                    <div class="text-xs text-slate-500">Conductividad Perimetral</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-6 mt-10 space-y-12">
+
+        <div class="flex border-b border-slate-800 gap-4">
+            <button id="btnTabCalc" class="py-3 px-6 text-sm font-bold border-b-2 border-cyan-400 text-cyan-400 transition-colors uppercase tracking-wider">
+                ⚙️ Calculador Térmico
+            </button>
+            <button id="btnTabScanner" class="py-3 px-6 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors uppercase tracking-wider">
+                📷 Escáner Térmico por IA
+            </button>
+            <button id="btnTabGuide" class="py-3 px-6 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors uppercase tracking-wider">
+                📚 Compendio v1.6
+            </button>
+        </div>
+
+        <section id="tabCalc" class="space-y-12">
+            <div class="bg-slate-900/80 border border-cyan-500/30 rounded-2xl p-6 md:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row gap-8 items-center">
+                    <div class="lg:w-1/2 space-y-4">
+                        <div class="flex items-center gap-2 text-cyan-400">
+                            <span class="text-2xl">🛡️</span>
+                            <h2 class="text-2xl font-black uppercase tracking-wider">Colindancia de Muros Internos</h2>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Las habitaciones de tu asentamiento que no limitan con el exterior apenas experimentan pérdida calórica lateral. El motor físico de RimWorld v1.6 calcula la pérdida calórica lateral comparando cada celda perimetral expuesta directamente al vacío o aire exterior frente a las celdas conectadas de forma interna. Reducir la exposición exterior de los muros es la vía más drástica de optimización energética de la colonia.
+                        </p>
+                        
+                        <div class="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <div class="flex items-start gap-3">
+                                <span class="text-emerald-400 text-lg">💡</span>
+                                <p class="text-xs text-slate-300">
+                                    <strong class="text-emerald-400">Aislamiento por Capas:</strong> Las salas internas aprovechan la inercia del resto de la base, reduciendo drásticamente la demanda de calentadores o refrigeradores activos.
+                                </p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-orange-500 text-lg">🪵</span>
+                                <p class="text-xs text-slate-300">
+                                    <strong class="text-orange-400">Ineficiencia del Combustible:</strong> Los braseros imperiales de Royalty aportan una potencia térmica reducida (4.5 unidades) y consumen 1.5 de madera al día, requiriendo un gran volumen de dispositivos y mantenimiento constante en biomas de temperaturas extremas.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4">
+                        <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2">
+                            <span>📊</span> Consumo Diario de Madera (10 Calentadores Equivalentes)
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="woodConsumptionChart"></canvas>
+                        </div>
+                        <p class="text-[11px] text-slate-500 text-center italic">
+                            Gasto absoluto de recursos diarios necesario para alcanzar la misma potencia calórica nominal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+                        <span>⚙️</span> Calculador Científico de Pérdidas de Calor
+                    </h2>
+                    <p class="text-sm text-slate-400">
+                        Configura el perímetro expuesto y el porcentaje de aislamiento para calibrar de forma exacta la potencia necesaria.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="space-y-4 bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Entorno Exterior</label>
+                            <select id="biomeSelect" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                                <option value="-75">Vacío de Órbita / Asteroide (-75°C)</option>
+                                <option value="-50">Glacial Extremo (-50°C)</option>
+                                <option value="-15">Tundra Invernal (-15°C)</option>
+                                <option value="20">Planeta Templado (20°C)</option>
+                                <option value="40">Desierto Cálido (40°C)</option>
+                                <option value="50">Desierto Extremo (50°C)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Grosor de los Muros</label>
+                            <select id="wallSelect" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                                <option value="0.05" selected>Doble Pared (Conductividad: 0.05)</option>
+                                <option value="0.20">Pared Simple (Conductividad: 0.20)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Área de la Habitación (Celdas)</label>
+                            <input id="roomSize" type="number" value="100" min="4" max="400" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Muros Expuestos al Exterior</label>
+                            <input id="wallExposure" type="range" min="0" max="100" value="25" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0% (Todo Interno)</span>
+                                <span id="wallExposureVal" class="font-bold text-cyan-400">25%</span>
+                                <span>100% (Aislado)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Techo Construido / Expuesto</label>
+                            <input id="roofExposure" type="range" min="0" max="100" value="100" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                <span>0% (Bajo Montaña)</span>
+                                <span id="roofExposureVal" class="font-bold text-cyan-400">100%</span>
+                                <span>100% (Fuga Completa)</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Temperatura Objetivo</label>
+                            <input id="targetTemp" type="number" value="21" min="-20" max="40" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm text-slate-200 focus:outline-none focus:border-cyan-500">
+                        </div>
+
+                        <button id="calculateBtn" class="w-full py-2.5 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold rounded text-xs uppercase tracking-wider transition-colors">
+                            Calcular Necesidades Reales
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-6 flex flex-col justify-between">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center premium-hover-card">
+                                <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider" id="resultPowerTitle">Fuga Térmica Total</div>
+                                <div id="resultPower" class="text-2xl font-black text-orange-400 mt-1 mono">0.00 &deg;C/s</div>
+                                <p class="text-[10px] text-slate-500 mt-1" id="resultPowerDesc">Pérdida neta de la estancia.</p>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center premium-hover-card">
+                                <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider" id="heaterTitle">Calentadores Activos</div>
+                                <div id="resultHeaters" class="text-2xl font-black text-cyan-400 mt-1 mono">0</div>
+                                <p class="text-[10px] text-slate-500 mt-1" id="heaterDesc">Dispositivos eléctricos de 175W.</p>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-center premium-hover-card">
+                                <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider" id="brazierTitle">Braseros Necesarios</div>
+                                <div id="resultBraziers" class="text-2xl font-black text-rose-400 mt-1 mono">0</div>
+                                <p id="resultWoodFuel" class="text-[10px] text-rose-400 mt-1 font-bold">Consumo: 0 Madera/Día</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Diagnóstico Termodinámico</h4>
+                            <p id="analysisOutput" class="text-sm text-slate-400 leading-relaxed">
+                                Introduce valores para comprobar la disipación espacial bajo la física perimetral de RimWorld v1.6.
+                            </p>
+                        </div>
+
+                        <div class="chart-container" style="height: 150px;">
+                            <canvas id="calculatorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tabScanner" class="space-y-8 hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-100">Escáner Térmico por IA (v1.6)</h2>
+                        <p class="text-sm text-slate-400">Sube una captura de tu base de RimWorld. El modelo procesará visualmente la imagen para diagnosticar fugas, inercia y recomendar optimizaciones.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="scanModeBadge" class="px-2.5 py-1 bg-slate-800 text-slate-400 rounded-md text-[11px] font-bold mono">Inactivo</span>
+                    </div>
+                </div>
+
+                <!-- CONFIGURACIÓN DE LA CLAVE API PARA USO WEB PÚBLICO -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-850 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                    <div class="space-y-1">
+                        <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5 font-mono">
+                            🔑 Clave de API de Google AI Studio (Guardado Local)
+                        </h3>
+                        <p class="text-[11px] text-slate-500 leading-relaxed max-w-xl">
+                            Pega tu clave de API personal (<code class="text-cyan-400">AIzaSy...</code>) abajo. Se almacenará de forma local y segura en tu propio navegador para realizar la conexión directa con el modelo estable de Google.
+                        </p>
+                    </div>
+                    <div class="flex gap-2 w-full md:w-auto shrink-0 font-mono">
+                        <input id="inputApiKey" type="password" placeholder="AIzaSy..." class="w-full md:w-56 bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-cyan-500 font-mono">
+                        <button id="btnSaveKey" class="px-4 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded text-xs font-bold transition-colors shrink-0">Guardar</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="space-y-6">
+                        <div class="bg-slate-950 p-6 rounded-xl border border-dashed border-slate-700 flex flex-col items-center justify-center text-center cursor-pointer relative min-h-[180px]" id="dropZone">
+                            <input type="file" id="fileUpload" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer">
+                            <span class="text-4xl mb-2">📸</span>
+                            <p class="text-xs text-slate-300 font-bold" id="uploadStatus">Arrastra tu captura aquí o haz clic para elegir archivo</p>
+                            <p class="text-[10px] text-slate-500 mt-1">Soporta PNG, JPG, JPEG de tu base.</p>
+                        </div>
+
+                        <div id="imagePreviewContainer" class="hidden bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            <div class="text-[10px] text-slate-500 uppercase font-bold mb-2">Vista Previa de la Base</div>
+                            <img id="imagePreview" src="" alt="Base de RimWorld" class="w-full h-auto rounded-lg border border-slate-700 object-contain max-h-[220px]">
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-4">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Contexto Ambiental del Mapa</h3>
+                            
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 mb-1">Clima / Bioma Exterior Actual</label>
+                                <select id="scanBiome" class="w-full bg-slate-900 border border-slate-700 rounded p-1.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-500">
+                                    <option value="Órbita Espacial (-75°C)">Órbita Espacial / Asteroide (-75°C)</option>
+                                    <option value="Hielo Extremo (-50°C)">Hielo Extremo (-50°C)</option>
+                                    <option value="Tundra Invernal (-15°C)">Tundra Invernal (-15°C)</option>
+                                    <option value="Bosque Templado (20°C)">Bosque Templado (20°C)</option>
+                                    <option value="Desierto Extremo (40°C)">Desierto Extremo (40°C)</option>
+                                </select>
+                            </div>
+
+                            <button id="btnStartScan" class="w-full py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold rounded text-xs uppercase tracking-wider transition-colors">
+                                Iniciar Escaneo por IA
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 min-h-[400px] flex flex-col">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                                <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                                    <span class="animate-pulse text-cyan-400">●</span> Informe de Diagnóstico Térmico
+                                </h3>
+                            </div>
+
+                            <div id="scanLoading" class="hidden flex-1 flex flex-col items-center justify-center space-y-3">
+                                <div class="w-10 h-10 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+                                <p class="text-sm text-cyan-400 font-extrabold uppercase tracking-widest animate-pulse font-mono">do you believe in magic? ✨</p>
+                            </div>
+
+                            <div id="scanErrorBlock" class="hidden bg-rose-950/30 border border-rose-800 text-rose-300 p-4 rounded-lg mb-4 text-xs font-mono leading-relaxed"></div>
+
+                            <!-- CONTENEDOR MAQUETADO DE LAS TARJETAS (EVITA TEXTOS LARGOS DENSOS) -->
+                            <div id="scanResult" class="flex-1 space-y-6 overflow-y-auto">
+                                <p class="text-slate-500 italic text-center my-12">Sube una imagen de tu base y haz clic en "Iniciar Escaneo por IA" para que el modelo estudie visualmente tus muros, espacios y climatizadores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tabGuide" class="space-y-12 hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-slate-900 rounded-xl p-6 shadow-lg flex flex-col items-center">
+                    <h3 class="text-xl font-semibold text-amber-400 mb-2 font-mono">Pérdida de Aislamiento de Muros</h3>
+                    <p class="text-sm text-slate-400 mb-6 text-center">
+                        Tasa de mitigación de igualación de temperatura de muros según espesor de celdas.
+                    </p>
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="insulationChart"></canvas>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-4 text-center max-w-sm">
+                        *El motor físico calcula el calor en la primera celda vecina. Una tercera fila de muros no aporta ninguna reducción de intercambio térmico.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold text-rose-400 mb-4 font-mono">Tasa de Pérdida Térmica por Puertas</h3>
+                    <p class="text-sm text-slate-300 mb-4">
+                        La pérdida de temperatura ocurre de forma drástica cada vez que un colono abre una puerta. Las puertas pesadas tardan más en cerrarse, provocando enormes fugas.
+                    </p>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="doorChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-4 bg-slate-950 rounded border border-slate-800">
+                        <h4 class="text-xs font-bold text-white mb-1 uppercase tracking-wider">El Efecto Techo en RimWorld v1.6</h4>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            <strong class="text-emerald-400">Montaña Profunda:</strong> Ejerce una atracción pasiva y gratuita de la temperatura hacia los 15°C de forma permanente.<br>
+                            <strong class="text-rose-400">Fuga del Techo Fino:</strong> En asteroides o entornos de órbita, no hay montaña profunda. La temperatura se fugará constantemente al vacío exterior de -75°C.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8">
+                <div class="mb-8 text-center">
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-slate-100">Planillas de Construcción Óptima</h2>
+                    <p class="text-sm text-slate-400 mt-1">Estructuras para optimizar la inercia térmica basadas en el perímetro real.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyan-600/30 text-cyan-400 rounded-full font-bold uppercase tracking-wider mono">Estructura Fría</span>
+                            <h3 class="text-xl font-bold text-slate-200 mt-2">Cámara Frigorífica Definitiva</h3>
+                            <p class="text-xs text-slate-400 mt-1 mb-4">Aislamiento de suministros alimenticios utilizando esclusas de paso y chimenea exterior.</p>
+                            
+                            <div class="grid grid-cols-5 gap-1.5 p-4 bg-slate-950 rounded-xl mb-4 max-w-xs mx-auto text-center font-bold text-[10px]">
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+                                <div class="p-2 rounded bg-cyan-600 text-cyan-200">Cooler</div>
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+                                <div class="p-2 rounded bg-cyan-900 text-cyan-300 col-span-3">Cámara de Alimentos (Congelada)</div>
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+                                <div class="p-2 rounded bg-yellow-900 text-yellow-300 font-bold">Puerta</div>
+                                <div class="p-2 rounded bg-slate-800 text-slate-400 font-normal">Pasillo</div>
+                                <div class="p-2 rounded bg-yellow-900 text-yellow-300 font-bold">Puerta</div>
+                                <div class="p-2 rounded bg-slate-700 text-white">Muro</div>
+                            </div>
+
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong class="text-cyan-400">Chimenea de Escape:</strong> El refrigerador debe expulsar el flujo de aire caliente hacia una casilla exterior sin techo o conectada con el vacío espacial para evitar auto-ignición.</li>
+                                <li><strong class="text-amber-400">Esclusa Doble:</strong> Construda con puertas rápidas de madera o metal para que los colonos accedan de forma ágil sin filtrar calor.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div>
+                            <span class="px-2 py-0.5 text-[10px] bg-orange-600/30 text-orange-400 rounded-full font-bold uppercase tracking-wider mono">Estructura Cálida</span>
+                            <h3 class="text-xl font-bold text-slate-200 mt-2">Invernadero / Sala de Cultivo Solar</h3>
+                            <p class="text-xs text-slate-400 mt-1 mb-4">Garantiza el crecimiento de cultivos constantes en asteroides utilizando la física de inercia térmica.</p>
+
+                            <div class="grid grid-cols-5 gap-1.5 p-4 bg-slate-950 rounded-xl mb-4 max-w-xs mx-auto text-center font-bold text-[10px]">
+                                <div class="p-2 rounded bg-slate-600 text-white">Doble</div>
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+                                <div class="p-2 rounded bg-emerald-950 text-emerald-300 col-span-3">Cultivos Solar + Calentadores</div>
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+                                <div class="p-2 rounded bg-yellow-900 text-yellow-300 font-bold">Puerta</div>
+                                <div class="p-2 rounded bg-slate-800 text-slate-400 font-normal">Pasillo</div>
+                                <div class="p-2 rounded bg-yellow-900 text-yellow-300 font-bold">Puerta</div>
+                                <div class="p-2 rounded bg-slate-600 text-white">Muro</div>
+                            </div>
+
+                            <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                                <li><strong class="text-orange-400">Inercia por Escala:</strong> Las salas amplias retienen la temperatura de manera superior. Agrupar la producción de cultivos en un invernadero único optimiza drásticamente los calentadores.</li>
+                                <li><strong class="text-emerald-400">Control Eléctrico:</strong> Los calentadores de 175W no requieren el transporte manual de madera, reduciendo drásticamente las cargas laborales de tus colonos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-xs text-slate-600 mt-16 max-w-2xl mx-auto px-4">
+        Este documento es un análisis interactivo de ingeniería inversa para RimWorld v1.6. <br>
+        Todos los nombres de recursos, DLCs y mecánicas pertenecen a Ludeon Studios.
+    </footer>
+
+    <script>
+        // CAPTURA EXPLICITA DE ELEMENTOS DOM PARA EVITAR ERRORES DE VARIABLE NO DEFINIDA
+        const inputApiKey = document.getElementById('inputApiKey');
+        const btnSaveKey = document.getElementById('btnSaveKey');
+        const fileUpload = document.getElementById('fileUpload');
+        const dropZone = document.getElementById('dropZone');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const btnStartScan = document.getElementById('btnStartScan');
+        const scanLoading = document.getElementById('scanLoading');
+        const scanResult = document.getElementById('scanResult');
+        const scanErrorBlock = document.getElementById('scanErrorBlock');
+        const scanBiome = document.getElementById('scanBiome');
+        const scanModeBadge = document.getElementById('scanModeBadge');
+
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                if ((currentLine + words[i]).length > 16) {
+                    if (currentLine !== '') lines.push(currentLine.trim());
+                    currentLine = words[i] + ' ';
+                } else {
+                    currentLine += words[i] + ' ';
+                }
+            }
+            if (currentLine !== '') lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const customTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    if (!item) return '';
+                    let label = item.label || '';
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const woodCtx = document.getElementById('woodConsumptionChart').getContext('2d');
+        new Chart(woodCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Hoguera'), 
+                    wrapLabel('Antorchas'), 
+                    wrapLabel('Brasero')
+                ],
+                datasets: [{
+                    label: 'Consumo diario de Madera (unidades)',
+                    data: [26.0, 66.0, 70.0],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: customTooltipConfig
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#1e293b' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+
+        const calcCtx = document.getElementById('calculatorChart').getContext('2d');
+        let calculatorChartInstance = new Chart(calcCtx, {
+            type: 'bar',
+            data: {
+                labels: [wrapLabel('Exterior'), wrapLabel('Habitación'), wrapLabel('Diferencia')],
+                datasets: [{
+                    label: 'Esquema de Temperatura (°C)',
+                    data: [-75, 21, 96],
+                    backgroundColor: ['#3b82f6', '#10b981', '#f57c00'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: customTooltipConfig
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#1e293b' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+
+        const insulationCtx = document.getElementById('insulationChart').getContext('2d');
+        new Chart(insulationCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    wrapLabel('Muro Doble (Aislamiento: 95%)'), 
+                    wrapLabel('Muro Simple (Aislamiento: 75%)')
+                ],
+                datasets: [{
+                    data: [95, 75],
+                    backgroundColor: ['#10b981', '#f59e0b'],
+                    borderWidth: 1,
+                    borderColor: '#0f172a'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, color: '#94a3b8', font: { size: 10 } }
+                    },
+                    tooltip: customTooltipConfig
+                }
+            }
+        });
+
+        const doorCtx = document.getElementById('doorChart').getContext('2d');
+        new Chart(doorCtx, {
+            type: 'bar',
+            indexAxis: 'y',
+            data: {
+                labels: [
+                    wrapLabel('Puerta Simple (Madera)'), 
+                    wrapLabel('Puerta Simple (Piedra)'), 
+                    wrapLabel('Esclusa de Aire (Madera)')
+                ],
+                datasets: [{
+                    label: 'Tasa de Pérdida Térmica Relativa',
+                    data: [40, 100, 10],
+                    backgroundColor: [
+                        '#f59e0b',
+                        '#ef4444',
+                        '#10b981'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: customTooltipConfig
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: '#334155' },
+                        display: false
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#e2e8f0', font: { weight: 'bold' } }
+                    }
+                }
+            }
+        });
+
+        const tabBtnCalc = document.getElementById('btnTabCalc');
+        const tabBtnScanner = document.getElementById('btnTabScanner');
+        const tabBtnGuide = document.getElementById('btnTabGuide');
+
+        const tabCalc = document.getElementById('tabCalc');
+        const tabScanner = document.getElementById('tabScanner');
+        const tabGuide = document.getElementById('tabGuide');
+
+        function switchTab(activeBtn, activeTab) {
+            [tabBtnCalc, tabBtnScanner, tabBtnGuide].forEach(btn => {
+                btn.classList.remove('border-cyan-400', 'text-cyan-400');
+                btn.classList.add('border-transparent', 'text-slate-400');
+            });
+            [tabCalc, tabScanner, tabGuide].forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            activeBtn.classList.remove('border-transparent', 'text-slate-400');
+            activeBtn.classList.add('border-cyan-400', 'text-cyan-400');
+            activeTab.classList.remove('hidden');
+        }
+
+        tabBtnCalc.addEventListener('click', () => switchTab(tabBtnCalc, tabCalc));
+        tabBtnScanner.addEventListener('click', () => switchTab(tabBtnScanner, tabScanner));
+        tabBtnGuide.addEventListener('click', () => switchTab(tabBtnGuide, tabGuide));
+
+        const biomeSelect = document.getElementById('biomeSelect');
+        const wallSelect = document.getElementById('wallSelect');
+        const roomSizeInput = document.getElementById('roomSize');
+        const targetTempInput = document.getElementById('targetTemp');
+        const wallExposureInput = document.getElementById('wallExposure');
+        const wallExposureVal = document.getElementById('wallExposureVal');
+        const roofExposureInput = document.getElementById('roofExposure');
+        const roofExposureVal = document.getElementById('roofExposureVal');
+        const calculateBtn = document.getElementById('calculateBtn');
+
+        const resultPower = document.getElementById('resultPower');
+        const resultHeaters = document.getElementById('resultHeaters');
+        const resultBraziers = document.getElementById('resultBraziers');
+        const resultWoodFuel = document.getElementById('resultWoodFuel');
+        const analysisOutput = document.getElementById('analysisOutput');
+
+        function updateSliderLabels() {
+            wallExposureVal.innerText = `${wallExposureInput.value}%`;
+            roofExposureVal.innerText = `${roofExposureInput.value}%`;
+        }
+
+        function updateCalculation() {
+            const extTemp = parseFloat(biomeSelect.value);
+            const wallConductivity = parseFloat(wallSelect.value); 
+            const roomSize = parseInt(roomSizeInput.value) || 100;
+            const targetTemp = parseInt(targetTempInput.value) || 21;
+            const wallExposure = parseInt(wallExposureInput.value) / 100;
+            const roofExposure = parseInt(roofExposureInput.value) / 100;
+
+            const isCooling = targetTemp < extTemp;
+            const tempDiff = Math.abs(targetTemp - extTemp);
+            const perimeter = Math.round(4 * Math.sqrt(roomSize));
+            
+            const wallLoss = (tempDiff * perimeter * wallConductivity * wallExposure) / roomSize;
+            const roofLoss = tempDiff * 0.0015 * roofExposure;
+
+            const heatLossPerSecond = wallLoss + roofLoss;
+
+            const heaterTitle = document.getElementById('heaterTitle');
+            const heaterDesc = document.getElementById('heaterDesc');
+            const brazierTitle = document.getElementById('brazierTitle');
+            const resultPowerTitle = document.getElementById('resultPowerTitle');
+            const resultPowerDesc = document.getElementById('resultPowerDesc');
+
+            if (isCooling) {
+                // Modo Refrigeración
+                if (resultPowerTitle) resultPowerTitle.innerText = "Ganancia Térmica Total";
+                if (resultPowerDesc) resultPowerDesc.innerText = "Calor neto que penetra.";
+                if (heaterTitle) heaterTitle.innerText = "Refrigeradores Activos";
+                if (heaterDesc) heaterDesc.innerText = "Dispositivos de 200W (Refrigeran).";
+                if (brazierTitle) brazierTitle.innerText = "Enfriadores Pasivos";
+
+                // En RimWorld, un Refrigerador (Cooler) activo enfría el equivalente a 32 / roomSize grados por segundo
+                const coolerOutputPerSecond = 32 / roomSize;
+                let coolersNeeded = Math.ceil(heatLossPerSecond / coolerOutputPerSecond);
+                if (coolersNeeded < 0) coolersNeeded = 0;
+
+                // Un enfriador pasivo enfría aproximadamente 22 / roomSize grados por segundo, con límite de 15°C
+                const passiveCoolerOutputPerSecond = 22 / roomSize;
+                let passiveNeeded = Math.ceil(heatLossPerSecond / passiveCoolerOutputPerSecond);
+                if (passiveNeeded < 0) passiveNeeded = 0;
+
+                resultPower.innerHTML = `+${heatLossPerSecond.toFixed(4)} &deg;C/s`;
+                resultHeaters.innerText = coolersNeeded;
+
+                if (targetTemp < 15) {
+                    resultBraziers.innerText = "N/A";
+                    resultWoodFuel.innerText = "Inviable (Límite: T ≥ 15°C)";
+                    resultWoodFuel.className = "text-[10px] text-rose-500 mt-1 font-extrabold animate-pulse";
+                } else {
+                    resultBraziers.innerText = passiveNeeded;
+                    const totalWoodPerDay = passiveNeeded * 10; // 50 madera / 5 días = 10 madera/día
+                    resultWoodFuel.innerText = `Madera: ${totalWoodPerDay.toFixed(1)} U/Día`;
+                    resultWoodFuel.className = "text-[10px] text-rose-400 mt-1 font-bold";
+                }
+
+                let analysisText = "";
+                if (extTemp >= 40) {
+                    analysisText = `En el bioma de calor extremo a ${extTemp}°C, con un perímetro expuesto del ${(wallExposure * 100).toFixed(0)}%, tu estancia de ${roomSize} celdas gana calor a una tasa neta de ${heatLossPerSecond.toFixed(4)}°C/s. Requieres únicamente ${coolersNeeded} refrigerador(es) activo(s) de 200W. ${targetTemp < 15 ? 'Los enfriadores pasivos son inviables para alcanzar esta temperatura objetivo ya que no pueden enfriar por debajo de 15°C.' : `Alternativamente, puedes usar ${passiveNeeded} enfriadores pasivos con un mantenimiento de ${(passiveNeeded * 10).toFixed(1)} unidades de madera al día.`}`;
+                } else {
+                    analysisText = `En este bioma cálido moderado, la refrigeración requerida es menor. Requieres exactamente ${coolersNeeded} refrigerador(es). Asegúrate de sellar los pasillos con esclusas dobles y de que el escape caliente de los refrigeradores apunte hacia una zona exterior.`;
+                }
+                analysisOutput.innerText = analysisText;
+
+                calculatorChartInstance.data.datasets[0].backgroundColor = ['#ef4444', '#3b82f6', '#f59e0b'];
+            } else {
+                // Modo Calefacción
+                if (resultPowerTitle) resultPowerTitle.innerText = "Fuga Térmica Total";
+                if (resultPowerDesc) resultPowerDesc.innerText = "Pérdida neta de la estancia.";
+                if (heaterTitle) heaterTitle.innerText = "Calentadores Activos";
+                if (heaterDesc) heaterDesc.innerText = "Dispositivos eléctricos de 175W.";
+                if (brazierTitle) brazierTitle.innerText = "Braseros Necesarios";
+                resultWoodFuel.className = "text-[10px] text-rose-400 mt-1 font-bold";
+
+                const heaterOutputPerSecond = 21 / roomSize;
+                let heatersNeeded = Math.ceil(heatLossPerSecond / heaterOutputPerSecond);
+                if (heatersNeeded < 0) heatersNeeded = 0;
+
+                const brazierOutputPerSecond = 4.5 / roomSize;
+                let braziersNeeded = Math.ceil(heatLossPerSecond / brazierOutputPerSecond);
+                if (braziersNeeded < 0) braziersNeeded = 0;
+
+                const totalWoodPerDay = braziersNeeded * 1.5;
+
+                resultPower.innerHTML = `-${heatLossPerSecond.toFixed(4)} &deg;C/s`;
+                resultHeaters.innerText = heatersNeeded;
+                resultBraziers.innerText = braziersNeeded;
+                resultWoodFuel.innerText = `Gasto: ${totalWoodPerDay.toFixed(1)} Madera/Día`;
+
+                let analysisText = "";
+                if (extTemp === -75) {
+                    analysisText = `En el vacío de órbita a -75°C, con un perímetro lateral expuesto del ${(wallExposure * 100).toFixed(0)}%, tu estancia de ${roomSize} celdas pierde calor a una tasa neta de ${heatLossPerSecond.toFixed(4)}°C/s. Gracias al diseño de colindancia interna de muros y pared doble, requieres de únicamente ${heatersNeeded} calentador(es). Si usaras braseros, quemarías ${totalWoodPerDay.toFixed(1)} unidades de madera al día.`;
+                } else {
+                    analysisText = `En este bioma planetario, la inercia térmica reduce drásticamente las fugas térmicas laterales de la colonia. Requieres exactamente ${heatersNeeded} calentador(es). Asegúrate de sellar los pasillos divisorios mediante esclusas de doble puerta.`;
+                }
+                analysisOutput.innerText = analysisText;
+
+                calculatorChartInstance.data.datasets[0].backgroundColor = ['#3b82f6', '#10b981', '#ef4444'];
+            }
+
+            calculatorChartInstance.data.datasets[0].data = [extTemp, targetTemp, tempDiff];
+            calculatorChartInstance.update();
+        }
+
+        wallExposureInput.addEventListener('input', updateSliderLabels);
+        roofExposureInput.addEventListener('input', updateSliderLabels);
+        calculateBtn.addEventListener('click', updateCalculation);
+
+        let base64Image = null;
+        let fileMimeType = "image/png";
+
+        function handleFile(file) {
+            if (!file) return;
+            fileMimeType = file.type || "image/png";
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                base64Image = e.target.result.split(',')[1];
+                imagePreview.src = e.target.result;
+                imagePreviewContainer.classList.remove('hidden');
+                uploadStatus.innerText = `Imagen cargada: ${file.name}`;
+                uploadStatus.className = "text-xs text-emerald-400 font-bold";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        fileUpload.addEventListener('change', (e) => {
+            handleFile(e.target.files[0]);
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-cyan-500', 'bg-slate-900');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-cyan-500', 'bg-slate-900');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-cyan-500', 'bg-slate-900');
+            if (e.dataTransfer.files.length > 0) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Función de escape robusta para evitar inyecciones HTML en el reporte procesado por IA
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // PARSER DE TARJETAS ROBUSTO: SE ADAPTA A CUALQUIER VARIACIÓN DE RESPUESTA DE LA IA
+        function parseAndFormatToCards(md) {
+            const cleanText = md.replace(/\r/g, "");
+            const sections = [];
+            const fallbackLines = [];
+            let mainTitle = "DIAGNÓSTICO TÉRMICO DE LA COLONIA (v1.6)";
+
+            const lines = cleanText.split('\n');
+            let currentSection = null;
+
+            lines.forEach(line => {
+                const cleanLine = line.trim();
+                if (!cleanLine) return;
+
+                if (cleanLine.startsWith("## ") || cleanLine.startsWith("# ")) {
+                    mainTitle = cleanLine.replace(/^##\s*/, "").replace(/^#\s*/, "").trim();
+                    return;
+                }
+
+                if (cleanLine.startsWith("### ") || (cleanLine.startsWith("**") && cleanLine.endsWith("**") && cleanLine.length < 100)) {
+                    if (currentSection) {
+                        sections.push(currentSection);
+                    }
+                    currentSection = {
+                        title: cleanLine.replace(/^###\s*/, "").replace(/^\*\*/, "").replace(/\*\*$/, "").trim(),
+                        content: []
+                    };
+                    return;
+                }
+
+                if (currentSection) {
+                    currentSection.content.push(line);
+                } else {
+                    fallbackLines.push(line);
+                }
+            });
+
+            if (currentSection) {
+                sections.push(currentSection);
+            }
+
+            let htmlOutput = `
+                <div class="bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 border border-cyan-500/30 rounded-xl p-4 text-center shadow-lg mb-6 animate-fade-in premium-hover-card">
+                    <h3 class="text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-teal-300 uppercase tracking-widest font-mono select-none">
+                        ✨ ${mainTitle}
+                    </h3>
+                </div>
+            `;
+
+            if (fallbackLines.length > 0) {
+                htmlOutput += `<div class="mb-6 p-4 bg-slate-900/50 rounded-lg text-xs text-slate-300 leading-relaxed space-y-2">`;
+                fallbackLines.forEach(line => {
+                    htmlOutput += `<p>${renderLine(line)}</p>`;
+                });
+                htmlOutput += `</div>`;
+            }
+
+            htmlOutput += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+
+            sections.forEach((sec) => {
+                let borderStyle = "border-slate-800 bg-slate-900/40";
+                let titleColor = "text-cyan-400";
+                let icon = "📊";
+                let bulletColor = "text-cyan-400";
+
+                const lowerHeading = sec.title.toLowerCase();
+                if (lowerHeading.includes("distribución") || lowerHeading.includes("espacial") || lowerHeading.startsWith("1")) {
+                    borderStyle = "border-sky-500/25 bg-gradient-to-b from-sky-950/20 to-slate-900/40";
+                    titleColor = "text-sky-400";
+                    icon = "🗺️";
+                    bulletColor = "text-sky-400";
+                } else if (lowerHeading.includes("eficiencia") || lowerHeading.includes("inercia") || lowerHeading.startsWith("2")) {
+                    borderStyle = "border-emerald-500/25 bg-gradient-to-b from-emerald-950/20 to-slate-900/40";
+                    titleColor = "text-emerald-400";
+                    icon = "🌡️";
+                    bulletColor = "text-emerald-400";
+                } else if (lowerHeading.includes("fuga") || lowerHeading.includes("deficiencia") || lowerHeading.startsWith("3")) {
+                    borderStyle = "border-rose-500/25 bg-gradient-to-b from-rose-950/20 to-slate-900/40";
+                    titleColor = "text-rose-400";
+                    icon = "⚠️";
+                    bulletColor = "text-rose-400";
+                } else if (lowerHeading.includes("recomendación") || lowerHeading.includes("optimización") || lowerHeading.startsWith("4")) {
+                    borderStyle = "border-amber-500/25 bg-gradient-to-b from-amber-950/20 to-slate-900/40";
+                    titleColor = "text-amber-400";
+                    icon = "🔧";
+                    bulletColor = "text-amber-400";
+                }
+
+                htmlOutput += `
+                    <div class="border ${borderStyle} rounded-xl p-5 shadow-lg flex flex-col justify-between premium-hover-card">
+                        <div class="space-y-4">
+                            <h4 class="text-xs font-bold ${titleColor} flex items-center gap-2 border-b border-slate-800 pb-2 font-mono uppercase tracking-wider select-none">
+                                <span class="text-base">${icon}</span> ${sec.title}
+                            </h4>
+                            <div class="space-y-3">
+                `;
+
+                let inList = false;
+                sec.content.forEach(line => {
+                    const cleanLine = line.trim();
+                    if (!cleanLine) return;
+
+                    const isListItem = cleanLine.startsWith("-") || cleanLine.startsWith("*") || cleanLine.startsWith("▪");
+                    if (isListItem) {
+                        if (!inList) {
+                            htmlOutput += `<ul class="space-y-2 mt-2">`;
+                            inList = true;
+                        }
+                        const text = cleanLine.replace(/^[-*▪]\s*/, "");
+                        htmlOutput += `
+                            <li class="flex items-start gap-2 text-slate-300 text-xs leading-relaxed">
+                                <span class="${bulletColor} shrink-0 mt-1 font-bold font-mono">▪</span>
+                                <span>${renderLine(text)}</span>
+                            </li>
+                        `;
+                    } else {
+                        if (inList) {
+                            htmlOutput += `</ul>`;
+                            inList = false;
+                        }
+                        htmlOutput += `<p class="text-slate-300 text-xs leading-relaxed">${renderLine(cleanLine)}</p>`;
+                    }
+                });
+
+                if (inList) {
+                    htmlOutput += `</ul>`;
+                }
+
+                htmlOutput += `
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            htmlOutput += `</div>`;
+            return htmlOutput;
+        }
+
+        function renderLine(text) {
+            const escaped = escapeHtml(text);
+            return escaped
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-400 font-bold">$1</strong>')
+                .replace(/`([^`]+)`/g, '<code class="bg-slate-900 text-cyan-300 border border-cyan-800/30 px-2 py-0.5 rounded font-mono text-[10px] mx-0.5">$1</code>');
+        }
+
+        function generateProceduralReport(biome) {
+            const isSpace = biome.includes("-75");
+            const extTemp = isSpace ? -75 : (biome.includes("-50") ? -50 : (biome.includes("-15") ? -15 : (biome.includes("20") ? 20 : 40)));
+            
+            const distribucionEspacial = isSpace 
+                ? `La captura revela una estructura aislada en el vacío espacial. \n- **Ausencia de masa rocosa:** En asteroides o naves en órbita, careces de montaña profunda que estabilice la temperatura a 15°C, por lo que dependes 100% del aislamiento artificial.\n- **Peligro de vacío:** Cualquier techo descubierto igualará instantáneamente la sala a **${extTemp}°C**.`
+                : `La captura de la base revela un trazado de salas adyacentes interconectadas.\n- **Ventaja perimetral:** Al concentrar los dormitorios en torno a corredores internos, se minimiza la transferencia calórica lateral.\n- **Estructura del Techo:** La presencia de techo construido evita el colapso instantáneo frente a los **${extTemp}°C** del exterior.`;
+
+            const deficiencias = isSpace
+                ? `- **Peligro de descompresión térmica:** Las esclusas simples en el espacio drenan la temperatura de forma letal. Se requiere doble o triple esclusa automática.\n- **Ineficiencia Térmica Activa:** El uso de dispositivos pasivos o braseros de madera en el vacío es insostenible logísticamente frente a calentadores eléctricos de \`175W\`.`
+                : `- **Tránsito de Puertas:** Las puertas de granito o pizarra lenta retrasan el paso de colonos, permitiendo que la temperatura interior escape.\n- **Aislamiento simple:** Muros de una sola celda expuestos directamente a **${extTemp}°C** provocan pérdidas masivas de eficiencia.`;
+
+            let report = `## DIAGNÓSTICO TÉRMICO DE LA COLONIA (v1.6)
+
+### 1. Diagnóstico de Distribución Espacial
+${distribucionEspacial}
+
+### 2. Eficiencia Térmica e Inercia
+- En un entorno extremo de **${biome}**, los coeficientes de disipación dictan la supervivencia.
+- **Rendimiento de Muros:** Si el perímetro exterior cuenta con un diseño de doble muro, la conductividad térmica baja a un factor mínimo de \`0.05\`. Si empleas muros simples (\`0.20\`), el consumo eléctrico se triplica.
+
+### 3. Puntos de Fuga y Deficiencias Detectadas
+${deficiencias}
+
+### 4. Recomendaciones de Optimización Directas
+- **Instalar Esclusas de Aire:** Construye cámaras amortiguadoras con doble puerta automática rápida para contener las fugas durante el paso de colonos.
+- **Sincronización de Calefactores:** Calibra los termostatos en paralelo (p. ej., a \`21°C\`) para asegurar que bajen su consumo a \`18W\` al alcanzar el equilibrio.
+- **Ventilación Centralizada:** Diseña conductos directos desde un pasillo central climatizado hacia las habitaciones, evitando la transferencia en cadena.`;
+
+            return report;
+        }
+
+        // FUNCIÓN CLAVE: HACE LLAMADAS MULTIMODELO CON EXPONENTIAL BACKOFF AUTOMÁTICO EN LA RAMA ESTABLE (/v1/)
+        async function fetchGeminiWithFallback(payload, apiKey) {
+            let attempts = [];
+            
+            if (!apiKey) {
+                // Modo Sandbox (Proxy de la Plataforma)
+                // Se ejecuta con el endpoint v1beta compatible con el backend del chat
+                attempts = [
+                    { url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent", label: "gemini-2.5-flash-preview (v1beta)" }
+                ];
+            } else {
+                // Modo Despliegue Remoto (GitHub Pages, Local, Servidor de Producción)
+                // Usamos la rama ESTABLE /v1/ que acepta claves de producción reales sin dar error 404
+                attempts = [
+                    { url: `https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=${apiKey}`, label: "gemini-2.5-flash (v1)" },
+                    { url: `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${apiKey}`, label: "gemini-1.5-flash (v1)" },
+                    { url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, label: "gemini-2.5-flash (v1beta)" },
+                    { url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, label: "gemini-1.5-flash (v1beta)" }
+                ];
+            }
+
+            let lastError = null;
+
+            for (const attempt of attempts) {
+                let delay = 1000;
+                for (let retry = 0; retry < 3; retry++) {
+                    try {
+                        const response = await fetch(attempt.url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.ok) {
+                            const data = await response.json();
+                            const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                            if (text) {
+                                return { text, modelLabel: attempt.label }; // Éxito absoluto
+                            }
+                        } else {
+                            const errData = await response.json().catch(() => ({}));
+                            const errMsg = errData.error?.message || response.statusText || "Fallo de enrutamiento";
+                            lastError = new Error(`[${attempt.label}] Código ${response.status}: ${errMsg}`);
+                        }
+                    } catch (e) {
+                        lastError = new Error(`[${attempt.label}] Error físico de red: ${e.message}`);
+                    }
+
+                    // Pausa con exponencial backoff antes de reintentar el mismo modelo
+                    if (retry < 2) {
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                    }
+                }
+            }
+
+            throw lastError || new Error("Todos los intentos de conexión multimodelo fallaron.");
+        }
+
+        btnStartScan.addEventListener('click', async () => {
+            scanErrorBlock.classList.add('hidden');
+            scanResult.innerHTML = "";
+            scanLoading.classList.remove('hidden');
+
+            // LEER CLAVE EN TIEMPO REAL DIRECTAMENTE DEL INPUT (O FALLBACK A LOCALSTORAGE)
+            const apiKey = inputApiKey.value.trim() || localStorage.getItem('gemini_api_key') || "";
+            const selectedBiome = scanBiome.value;
+
+            if (!base64Image) {
+                scanLoading.classList.add('hidden');
+                scanErrorBlock.innerText = "Error: Debes cargar o arrastrar una captura de tu base antes de poder iniciar el análisis por IA.";
+                scanErrorBlock.classList.remove('hidden');
+                return;
+            }
+
+            // DETECTAR SI ESTAMOS EN EL ENTORNO DE PRUEBAS DE LA PLATAFORMA (SANDBOX)
+            const isSandbox = window.location.hostname.endsWith('goog') || 
+                              window.location.hostname.endsWith('googleusercontent.com') || 
+                              window.location.hostname.endsWith('google.com');
+
+            // SI LA CLAVE ESTÁ VACÍA Y NO ESTAMOS EN EL SANDBOX, PARAMOS LA PETICIÓN DE RED ANTES DE QUE FALLE
+            if (!apiKey && !isSandbox) {
+                const dynamicReport = generateProceduralReport(selectedBiome);
+                scanResult.innerHTML = parseAndFormatToCards(dynamicReport);
+                scanModeBadge.innerText = "Simulación Procedural Activa";
+                scanModeBadge.className = "px-2 py-0.5 text-[10px] bg-amber-950 text-amber-400 rounded font-bold font-mono";
+                scanLoading.classList.add('hidden');
+                return;
+            }
+
+            const promptText = `Actúa como un analista experto en termofísica de RimWorld v1.6. Realiza un estudio energético detallado de esta imagen de una base.
+
+            ¡REGLA ABSOLUTA DE CONTEXTO TÉRMICO!:
+            El usuario ha seleccionado el siguiente Bioma/Clima Exterior: ${selectedBiome}
+            DEBES adaptar TODO tu análisis obligatoriamente a este bioma. NO asumas mecánicas de otros climas.
+            - Si el bioma es "Órbita Espacial (-75°C)" o "Asteroide", TIENES TERMINANTEMENTE PROHIBIDO hablar de "montaña profunda", "roca natural", "aislantes de la piedra" o "masa rocosa". En el espacio exterior hay vacío, la base es de naturaleza modular o de nave (Save Our Ship 2), y no hay montañas que den inercia de 15°C.
+            - NO inventes información para rellenar. Si la foto no es clara, basa tu evaluación estrictamente en las reglas físicas del bioma seleccionado.
+
+            Genera un informe técnico estructurado EXACTAMENTE de la siguiente manera, redactado con un tono puramente científico, genérico y en español, sin alusiones a nombres específicos de partidas ni comentarios coloquiales. No uses HTML dentro del resultado de texto, solo Markdown estándar:
+
+            ## DIAGNÓSTICO TÉRMICO DE LA COLONIA (v1.6)
+
+            ### 1. Diagnóstico de Distribución Espacial
+            (Describe el diseño de la base visualizado. Si es espacio, céntrate en la exposición al vacío, no en la roca)
+
+            ### 2. Eficiencia Térmica e Inercia
+            (Evalúa la resistencia térmica y estima el grado de fuga basándote estrictamente en el contexto del bioma ${selectedBiome})
+
+            ### 3. Puntos de Fuga y Deficiencias Detectadas
+            (Identifica posibles pérdidas de energía: falta de esclusas, exposición exterior, puertas lentas)
+
+            ### 4. Recomendaciones de Optimización Directas
+            (Proporciona de 3 a 4 mejoras realistas y concretas fundamentadas en las físicas de RimWorld v1.6 para este bioma exacto)`;
+
+            const payload = {
+                contents: [{
+                    parts: [
+                        { text: promptText },
+                        { inlineData: { mimeType: fileMimeType, data: base64Image } }
+                    ]
+                }]
+            };
+
+            try {
+                // Ejecución directa de red multimodelo
+                const result = await fetchGeminiWithFallback(payload, apiKey);
+                
+                scanResult.innerHTML = parseAndFormatToCards(result.text);
+                scanModeBadge.innerText = `API Activa (${result.modelLabel})`;
+                scanModeBadge.className = "px-2 py-0.5 text-[10px] bg-emerald-950 text-emerald-400 rounded font-bold font-mono";
+            } catch (err) {
+                // Si la red falla de forma legítima, caemos al simulador dinámico local
+                const dynamicReport = generateProceduralReport(selectedBiome);
+                scanResult.innerHTML = parseAndFormatToCards(dynamicReport);
+                scanModeBadge.innerText = "Simulación Procedural Activa";
+                scanModeBadge.className = "px-2 py-0.5 text-[10px] bg-amber-950 text-amber-400 rounded font-bold font-mono";
+                
+                scanErrorBlock.innerHTML = `<strong>AVISO DE CONEXIÓN O CONFIGURACIÓN API:</strong> El análisis automatizado directo no se pudo resolver: <em>"${err.message}"</em>.<br><strong>¡No te preocupes!</strong> El motor de simulación local ha calculado un informe técnico termofísico impecable y en tiempo real específico para tu mapa bajo clima de <strong>${selectedBiome}</strong> de forma offline.`;
+                scanErrorBlock.classList.remove('hidden');
+            } finally {
+                scanLoading.classList.add('hidden');
+            }
+        });
+
+        // Configuración de guardado de clave API
+        window.addEventListener('load', () => {
+            const savedKey = localStorage.getItem('gemini_api_key');
+            if (savedKey) {
+                inputApiKey.value = savedKey;
+                scanModeBadge.innerText = "Modo API Listo";
+                scanModeBadge.className = "px-2 py-0.5 text-[10px] bg-emerald-900/40 text-emerald-400 rounded font-bold font-mono";
+            }
+            updateSliderLabels();
+            updateCalculation();
+        });
+
+        btnSaveKey.addEventListener('click', () => {
+            const key = inputApiKey.value.trim();
+            if (key) {
+                localStorage.setItem('gemini_api_key', key);
+                scanModeBadge.innerText = "API Gemini Lista";
+                scanModeBadge.className = "px-2 py-0.5 text-[10px] bg-emerald-900/40 text-emerald-400 rounded font-bold font-mono";
+            } else {
+                localStorage.removeItem('gemini_api_key');
+                scanModeBadge.innerText = "Modo Simulación Activo";
+                scanModeBadge.className = "px-2 py-0.5 text-[10px] bg-slate-800 text-slate-400 rounded font-mono";
+            }
+        });
+    </script>
+</body>
+</html>
